@@ -117,86 +117,85 @@ footer {
 	<section>
 		<div class="container">
 			<div class="row">
-				<div class="col-md-6 offset-md-3">
-					<div class="my-card mt-3">
-						<h1 class="text-center">Register here</h1>
+				<div class="col-md-8 offset-md-2">
+					<div class="card mt-2 shadow-sm">
+						<div class="card-header bg-white py-2">
+							<h3 class="text-center mb-0">Register here</h3>
+						</div>
+						<div class="card-body py-2">
+							<form action="registerForm" method="post">
 
-						<form action="registerForm" method="post">
+								<div class="form-group mb-2">
+									<label class="mb-0">Name</label> <input type="text" name="name"
+										value="${employee.name}" placeholder="Full Name"
+										class="form-control form-control-sm <c:if test='${not empty errors}'><c:forEach items='${errors}' var='err'><c:if test='${err.field eq "name"}'>is-invalid</c:if></c:forEach></c:if>">
+									<c:forEach items="${errors}" var="err">
+										<c:if test="${err.field eq 'name'}">
+											<div class="invalid-feedback">${err.defaultMessage}</div>
+										</c:if>
+									</c:forEach>
+								</div>
 
-							<!-- Name field -->
-							<div class="form-group">
-								<label>Name</label> <input type="text" name="name"
-									value="${employee.name}" placeholder="Enter here"
-									class="form-control
-					           <c:if test='${not empty errors}'>
-					               <c:forEach items='${errors}' var='err'>
-					                   <c:if test='${err.field eq "name"}'>is-invalid</c:if>
-					               </c:forEach>
-					           </c:if>">
-
-								<c:forEach items="${errors}" var="err">
-									<c:if test="${err.field eq 'name'}">
-										<div class="invalid-feedback">${err.defaultMessage}</div>
-									</c:if>
-								</c:forEach>
-							</div>
-
-
-							<!-- DOB field -->
-							<div class="form-group">
-								<label>Date of Birth</label> <input type="date"
-									class="form-control" name="dob" value="${employee.dob}"
-									required>
-							</div>
-
-							<!-- Gender field -->
-							<div class="form-group">
-								<label>Gender</label>
-								<div>
-									<div class="form-check form-check-inline">
-										<input class="form-check-input" type="radio" name="gender"
-											id="genderMale" value="Male" value="Male"
-											${employee.gender == 'Male' ? 'checked' : ''}> <label
-											class="form-check-label" for="genderMale">Male</label>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label class="mb-0">Date of Birth</label> <input type="date"
+												class="form-control form-control-sm" name="dob"
+												value="${employee.dob}" required>
+										</div>
 									</div>
-
-									<div class="form-check form-check-inline">
-										<input class="form-check-input" type="radio" name="gender"
-											id="genderFemale" value="Female" value="Female"
-											${employee.gender == 'Female' ? 'checked' : ''}> <label
-											class="form-check-label" for="genderFemale">Female</label>
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label class="mb-0 d-block">Gender</label>
+											<div class="pt-1">
+												<div class="form-check form-check-inline">
+													<input class="form-check-input" type="radio" name="gender"
+														id="genderMale" value="Male"
+														${employee.gender == 'Male' ? 'checked' : ''}> <label
+														class="form-check-label" for="genderMale">Male</label>
+												</div>
+												<div class="form-check form-check-inline">
+													<input class="form-check-input" type="radio" name="gender"
+														id="genderFemale" value="Female"
+														${employee.gender == 'Female' ? 'checked' : ''}> <label
+														class="form-check-label" for="genderFemale">Female</label>
+												</div>
+											</div>
+										</div>
 									</div>
 								</div>
-							</div>
 
+								<div class="form-group mb-2">
+									<label class="mb-0">Address</label> <input type="text"
+										class="form-control form-control-sm" name="address"
+										value="${employee.address}" placeholder="Street Address"
+										required>
+								</div>
 
-							<!-- Address field -->
-							<div class="form-group">
-								<label>Address</label> <input type="text" class="form-control"
-									name="address" value="${employee.address}"
-									placeholder="Enter here" required>
-							</div>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label class="mb-0">City</label> <input type="text"
+												class="form-control form-control-sm" name="city"
+												value="${employee.city}" placeholder="City" required>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label class="mb-0">State</label> <input type="text"
+												class="form-control form-control-sm" name="state"
+												value="${employee.state}" placeholder="State" required>
+										</div>
+									</div>
+								</div>
 
-							<!-- City field -->
-							<div class="form-group">
-								<label>City</label> <input type="text" class="form-control"
-									name="city" value="${employee.city}" placeholder="Enter here"
-									required>
-							</div>
-
-							<!-- State field -->
-							<div class="form-group">
-								<label>State</label> <input type="text" class="form-control"
-									name="state" value="${employee.state}" placeholder="Enter here"
-									required>
-							</div>
-
-							<!-- LoginID field -->
-							<div class="form-group">
-								<label>LoginID</label> <input type="text" name="loginId"
-									value="${employee.loginId}" placeholder="Enter here"
-									class="form-control
-					           <c:if test='${not empty errorMsg}'> is-invalid </c:if>
+								<div class="row">
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label class="mb-0">LoginID</label> <input type="text"
+												name="loginId" value="${employee.loginId}"
+												placeholder="Username"
+												class="form-control form-control-sm<c:if test='${not empty errorMsg}'> is-invalid </c:if>
 					           <c:forEach items='${errors}' var='err'>
 					               <c:if test='${err.field eq "loginId"}'> is-invalid </c:if>
 					           </c:forEach>">
@@ -211,36 +210,32 @@ footer {
 								<c:if test="${not empty errorMsg}">
 									<div class="invalid-feedback">${errorMsg}</div>
 								</c:if>
-							</div>
-
-
-
-							<!-- Password field -->
-							<div class="form-group">
-								<label>Password</label> <input type="password" name="password"
-									placeholder="Enter here"
-									class="form-control
-					           <c:forEach items='${errors}' var='err'>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="form-group mb-2">
+											<label class="mb-0">Password</label> <input type="password"
+												name="password" placeholder="Password"
+												class="form-control form-control-sm <c:forEach items='${errors}' var='err'>
 					               <c:if test='${err.field eq "password"}'> is-invalid </c:if>
 					           </c:forEach>">
 
-								<c:forEach items="${errors}" var="err">
-									<c:if test="${err.field eq 'password'}">
-										<div class="invalid-feedback">${err.defaultMessage}</div>
-									</c:if>
-								</c:forEach>
-							</div>
+											<c:forEach items="${errors}" var="err">
+												<c:if test="${err.field eq 'password'}">
+													<div class="invalid-feedback">${err.defaultMessage}</div>
+												</c:if>
+											</c:forEach>
+										</div>
+									</div>
+								</div>
 
+								<div class="text-center mt-3">
+									<button type="submit" class="btn btn-primary btn-sm px-4">Submit</button>
+									<button type="reset" class="btn btn-warning btn-sm px-4">Reset</button>
+								</div>
 
-							<!-- Buttons -->
-							<div class="container text-center">
-								<button type="submit" class="btn bg-primary text-white">
-									Submit</button>
-								<button type="reset" class="btn btn-warning">Reset</button>
-							</div>
-
-						</form>
-
+							</form>
+						</div>
 					</div>
 				</div>
 			</div>

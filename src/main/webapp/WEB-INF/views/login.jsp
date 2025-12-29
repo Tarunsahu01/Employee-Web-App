@@ -112,7 +112,7 @@ footer {
 			<div class="row">
 				<div class="col-md-6 offset-md-3">
 					<div class="my-card mt-3">
-						<h1 class="text-center ">Login here</h1>
+						<h2 class="text-center ">Login here</h2>
 
 						<c:if test="${not empty successMsg}">
 							<div class="alert alert-success text-center">${successMsg}

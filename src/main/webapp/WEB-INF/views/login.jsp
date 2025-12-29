@@ -32,12 +32,31 @@ body {
 }
 
 .bg-primary {
-	background-color: #3f51b5  !important;
+	background-color: #3f51b5 !important;
 }
 
 .my-card {
 	padding: 20px;
 	background: #ffffff;
+}
+
+html, body {
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+}
+
+section {
+	flex: 1;
+}
+
+footer {
+	background-color: #f8f9fa;
+	padding: 10px 0;
 }
 </style>
 
@@ -48,30 +67,7 @@ body {
 
 	<!-- Navbar -->
 
-	<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-
-		<a class="navbar-brand" href="${pageContext.request.contextPath}/home">Employee
-			Web-App</a>
-		<button class="navbar-toggler" type="button" data-toggle="collapse"
-			data-target="#navbarSupportedContent"
-			aria-controls="navbarSupportedContent" aria-expanded="false"
-			aria-label="Toggle navigation">
-			<span class="navbar-toggler-icon"></span>
-		</button>
-
-		<div class="collapse navbar-collapse" id="navbarSupportedContent">
-			<ul class="navbar-nav ml-auto text-uppercase">
-				<li class="nav-item "><a class="nav-link"
-					href="${pageContext.request.contextPath}/home">Home </a></li>
-				<li class="nav-item"><a class="nav-link"
-					href="${pageContext.request.contextPath}/register">Register</a></li>
-				<li class="nav-item active"><a class="nav-link"
-					href="${pageContext.request.contextPath}/login">Login <span
-						class="sr-only">(current)</span></a></li>
-			</ul>
-
-		</div>
-	</nav>
+	<jsp:include page="/WEB-INF/views/common/navbar.jsp" />
 
 	<!-- End Navbar -->
 
@@ -92,6 +88,13 @@ body {
 
 						<c:if test="${not empty errorMsg}">
 							<div class="alert alert-danger text-center">${errorMsg}</div>
+						</c:if>
+
+						<c:if test="${not empty logoutMsg}">
+							<div class="container mt-3">
+								<div class="alert alert-success text-center">${logoutMsg}
+								</div>
+							</div>
 						</c:if>
 
 						<form action="loginForm" method="post">
@@ -124,10 +127,10 @@ body {
 	</section>
 
 	<!-- End Section  -->
-	
-	
-	<footer class="text-center text-muted mt-5"> © 2025 Employee
-		Web-App | Developed by Tarun Sahu </footer>
+
+
+	<footer class="text-center text-muted mt-5"> © 2025-26
+		Employee Web-App | Developed by Tarun Sahu </footer>
 
 	<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
 		integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"

@@ -33,12 +33,31 @@ body {
 }
 
 .bg-primary {
-	background-color: #3f51b5  !important;
+	background-color: #3f51b5 !important;
 }
 
 .my-card {
 	padding: 20px;
 	background: #ffffff;
+}
+
+html, body {
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+}
+
+section {
+	flex: 1;
+}
+
+footer {
+	background-color: #f8f9fa;
+	padding: 10px 0;
 }
 </style>
 </head>
@@ -46,31 +65,7 @@ body {
 <body>
 	<!-- Navbar -->
 
-	<nav
-		class="navbar navbar-expand-lg navbar-dark bg-light bg-primary  sticky-top">
-
-		<a class="navbar-brand" href="${pageContext.request.contextPath}/home">Employee Web-App</a>
-		<button class="navbar-toggler" type="button" data-toggle="collapse"
-			data-target="#navbarSupportedContent"
-			aria-controls="navbarSupportedContent" aria-expanded="false"
-			aria-label="Toggle navigation">
-			<span class="navbar-toggler-icon"></span>
-		</button>
-
-		<div class="collapse navbar-collapse" id="navbarSupportedContent">
-			<ul class="navbar-nav ml-auto text-uppercase">
-				<li class="nav-item"><a class="nav-link"
-					href="${pageContext.request.contextPath}/home">Home </a></li>
-				<li class="nav-item"><a class="nav-link active"
-					href="${pageContext.request.contextPath}/register">Register <span
-						class="sr-only">(current)</span></a></li>
-				<li class="nav-item"><a class="nav-link"
-					href="${pageContext.request.contextPath}/login">Login</a></li>
-			</ul>
-
-		</div>
-	</nav>
-
+	<jsp:include page="/WEB-INF/views/common/navbar.jsp" />
 	<!-- End Navbar -->
 
 
@@ -175,10 +170,10 @@ body {
 	</section>
 
 	<!-- End Section Area -->
-	
-	
-	<footer class="text-center text-muted mt-5"> © 2025 Employee
-		Web-App | Developed by Tarun Sahu </footer>	
+
+
+	<footer class="text-center text-muted mt-5"> © 2025-26
+		Employee Web-App | Developed by Tarun Sahu </footer>
 
 	<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
 		integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"

@@ -34,7 +34,10 @@ public class EmpController {
 
 	// View Login page
 	@GetMapping("/login")
-	public String loginPage() {
+	public String loginPage(HttpSession session) {
+		if (session.getAttribute("loggedInEmp") != null) {
+			return "redirect:/welcome";
+		}
 		return "login";
 	}
 
@@ -72,11 +75,13 @@ public class EmpController {
 	}
 
 	@GetMapping("/logout")
-	public String logoutTab(HttpSession session) {
+	public String logoutTab(HttpSession session, RedirectAttributes redirectAttributes) {
 
 		session.invalidate();
 
-		return "redirect:/home";
+		redirectAttributes.addFlashAttribute("logoutMsg", "You have logged out successfully.");
+
+		return "redirect:/login";
 	}
 
 	@GetMapping("/welcome")

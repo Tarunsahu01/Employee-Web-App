@@ -64,7 +64,40 @@ footer {
 
 	<!-- Navbar -->
 
-	<jsp:include page="/WEB-INF/views/common/navbar.jsp" />
+	<nav class="navbar navbar-expand-lg navbar-dark bg-light bg-primary">
+
+		<a class="navbar-brand" href="${pageContext.request.contextPath}/home">Employee
+			Web-App</a>
+		<button class="navbar-toggler" type="button" data-toggle="collapse"
+			data-target="#navbarSupportedContent"
+			aria-controls="navbarSupportedContent" aria-expanded="false"
+			aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+			<ul class="navbar-nav ml-auto text-uppercase">
+				<li class="nav-item active"><a class="nav-link"
+					href="${pageContext.request.contextPath}/home">Home </a></li>
+				<c:if test="${empty sessionScope.loggedInEmp}">
+					<li class="nav-item"><a class="nav-link"
+						href="${pageContext.request.contextPath}/register">Register</a></li>
+					<li class="nav-item"><a class="nav-link"
+						href="${pageContext.request.contextPath}/login">Login</a></li>
+				</c:if>
+
+				<c:if test="${not empty sessionScope.loggedInEmp}">
+					<li class="nav-item"><a class="nav-link"
+						href="${pageContext.request.contextPath}/welcome"> Profile </a></li>
+					<li class="nav-item"><a
+						class="nav-link text-danger font-weight-bold"
+						href="${pageContext.request.contextPath}/logout"> Logout </a></li>
+				</c:if>
+			</ul>
+
+		</div>
+	</nav>
+
 
 	<!-- End Navbar -->
 

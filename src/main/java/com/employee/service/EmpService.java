@@ -15,10 +15,6 @@ public class EmpService {
 		return this.empDao.saveEmp(emp);
 	}
 	
-	public Employee getEmpByLoginIdAndPassword(String loginId, String password) {
-		return this.empDao.getEmpByLoginIdAndPassword(loginId, password);
-	}
-	
 	public Employee getEmpByLoginId(String loginId) {
 		return this.empDao.getEmpByLoginId(loginId);
 	}

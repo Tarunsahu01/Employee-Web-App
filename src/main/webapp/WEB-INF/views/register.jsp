@@ -19,8 +19,18 @@
 <title>Employee Web-App</title>
 
 <style>
+html {
+	scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+	display: none;
+}
+
 body {
 	background-color: #f5f5f5;
+	padding-top: 70px;
+	-ms-overflow-style: none;
 }
 
 .navbar-nav .nav-link {
@@ -65,7 +75,41 @@ footer {
 <body>
 	<!-- Navbar -->
 
-	<jsp:include page="/WEB-INF/views/common/navbar.jsp" />
+	<nav
+		class="navbar navbar-expand-lg navbar-dark bg-light bg-primary fixed-top">
+
+		<a class="navbar-brand" href="${pageContext.request.contextPath}/home">Employee
+			Web-App</a>
+		<button class="navbar-toggler" type="button" data-toggle="collapse"
+			data-target="#navbarSupportedContent"
+			aria-controls="navbarSupportedContent" aria-expanded="false"
+			aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+			<ul class="navbar-nav ml-auto text-uppercase">
+				<li class="nav-item "><a class="nav-link"
+					href="${pageContext.request.contextPath}/home">Home </a></li>
+				<c:if test="${empty sessionScope.loggedInEmp}">
+					<li class="nav-item active"><a class="nav-link"
+						href="${pageContext.request.contextPath}/register">Register</a></li>
+					<li class="nav-item"><a class="nav-link"
+						href="${pageContext.request.contextPath}/login">Login</a></li>
+				</c:if>
+
+				<c:if test="${not empty sessionScope.loggedInEmp}">
+					<li class="nav-item"><a class="nav-link"
+						href="${pageContext.request.contextPath}/welcome"> Welcome </a></li>
+					<li class="nav-item"><a
+						class="nav-link text-danger font-weight-bold"
+						href="${pageContext.request.contextPath}/logout"> Logout </a></li>
+				</c:if>
+			</ul>
+
+		</div>
+	</nav>
+
 	<!-- End Navbar -->
 
 
@@ -81,10 +125,22 @@ footer {
 
 							<!-- Name field -->
 							<div class="form-group">
-								<label>Name</label> <input type="text" class="form-control"
-									name="name" value="${employee.name}" placeholder="Enter here"
-									required>
+								<label>Name</label> <input type="text" name="name"
+									value="${employee.name}" placeholder="Enter here"
+									class="form-control
+					           <c:if test='${not empty errors}'>
+					               <c:forEach items='${errors}' var='err'>
+					                   <c:if test='${err.field eq "name"}'>is-invalid</c:if>
+					               </c:forEach>
+					           </c:if>">
+
+								<c:forEach items="${errors}" var="err">
+									<c:if test="${err.field eq 'name'}">
+										<div class="invalid-feedback">${err.defaultMessage}</div>
+									</c:if>
+								</c:forEach>
 							</div>
+
 
 							<!-- DOB field -->
 							<div class="form-group">
@@ -137,22 +193,44 @@ footer {
 
 							<!-- LoginID field -->
 							<div class="form-group">
-								<label>LoginID</label> <input type="text"
-									class="form-control ${not empty errorMsg ? 'is-invalid' : ''}"
-									name="loginId" value="${employee.loginId}"
-									placeholder="Enter here" required>
+								<label>LoginID</label> <input type="text" name="loginId"
+									value="${employee.loginId}" placeholder="Enter here"
+									class="form-control
+					           <c:if test='${not empty errorMsg}'> is-invalid </c:if>
+					           <c:forEach items='${errors}' var='err'>
+					               <c:if test='${err.field eq "loginId"}'> is-invalid </c:if>
+					           </c:forEach>">
 
+								<c:forEach items="${errors}" var="err">
+									<c:if test="${err.field eq 'loginId'}">
+										<div class="invalid-feedback">${err.defaultMessage}</div>
+									</c:if>
+								</c:forEach>
+
+								<!-- Business error -->
 								<c:if test="${not empty errorMsg}">
 									<div class="invalid-feedback">${errorMsg}</div>
 								</c:if>
 							</div>
 
+
+
 							<!-- Password field -->
 							<div class="form-group">
-								<label>Password</label> <input type="password"
-									class="form-control" name="password" placeholder="Enter here"
-									required>
+								<label>Password</label> <input type="password" name="password"
+									placeholder="Enter here"
+									class="form-control
+					           <c:forEach items='${errors}' var='err'>
+					               <c:if test='${err.field eq "password"}'> is-invalid </c:if>
+					           </c:forEach>">
+
+								<c:forEach items="${errors}" var="err">
+									<c:if test="${err.field eq 'password'}">
+										<div class="invalid-feedback">${err.defaultMessage}</div>
+									</c:if>
+								</c:forEach>
 							</div>
+
 
 							<!-- Buttons -->
 							<div class="container text-center">

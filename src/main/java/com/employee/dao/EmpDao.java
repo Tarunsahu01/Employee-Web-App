@@ -19,17 +19,6 @@ public class EmpDao {
 		int res = (Integer) this.hibernateTemplate.save(emp);
 		return res;
 	}
-	
-	public Employee getEmpByLoginIdAndPassword(String loginId, String password) {
-	    String query = "from Employee where loginId = ?0 and password = ?1";
-
-	    List<Employee> list = (List<Employee>) hibernateTemplate.find(query, loginId, password);
-
-	    if (list != null && !list.isEmpty()) {
-	        return list.get(0); 
-	    }
-	    return null;          
-	}
 
 	public Employee getEmpByLoginId(String loginId) {
 		String query = "from Employee where loginId = ?0";
